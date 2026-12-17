@@ -68,11 +68,11 @@ About 2.5% of one CPU core and ~30 MB of memory with the animation on, about 0.7
 Only the Command Line Tools are needed (`xcode-select --install`).
 
 ```bash
-git clone https://github.com/<your-name>/TouchStats.git
+git clone https://github.com/AndyW1ck/TouchStats.git
 cd TouchStats
 ./build.sh --install   # build and install to /Applications
 ./make-dmg.sh          # build the installer build/TouchStats-<version>.dmg
-/Applications/TouchStats.app/Contents/MacOS/TouchStats --once   # print every reading to Terminal
+/Applications/TouchStats.app/Contents/MacOS/TouchStats --once   # print all readings
 ```
 
 ## How it works
@@ -85,7 +85,8 @@ A single `main.swift`, no dependencies:
 - network — the primary interface from SystemConfiguration, Wi-Fi link rate from CoreWLAN,
   traffic counters from the kernel, internet speed from `/usr/bin/networkQuality` (Apple's servers);
 - Touch Bar — private `DFRFoundation` APIs (the same approach as MTMR and Pock);
-- Claude — `api.anthropic.com/api/oauth/usage` with the Claude Code sign-in from the Keychain;
+- Claude — the usage the Claude app records in its own local file; if Claude Code is signed in,
+  `api.anthropic.com/api/oauth/usage` with that sign-in instead (live numbers);
 - Cursor — usage data from cursor.com with the sign-in stored by the Cursor app.
 
 The Claude and Cursor endpoints are undocumented and may break if those services change them.
